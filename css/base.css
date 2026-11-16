@@ -10,6 +10,35 @@
    1. Design Tokens & Custom Properties
    -------------------------------------------------------------------------- */
 :root {
+  /* Screen Movie Design Tokens (https://screen.movie/?ref=darkmodedesign) */
+  --screen-bg: #000000;
+  --screen-surface-glass: rgba(255, 255, 255, 0.04);
+  --screen-surface-glass-hover: rgba(255, 255, 255, 0.08);
+  --screen-surface-white: #FFFFFF;
+  --screen-surface-black: #000000;
+  --screen-surface-subtle: rgba(255, 255, 255, 0.10);
+  --screen-border-glass: rgba(255, 255, 255, 0.08);
+  --screen-border-hover: rgba(255, 255, 255, 0.18);
+  --screen-border-highlight: rgba(255, 255, 255, 0.25);
+  
+  --screen-text-white: #FFFFFF;
+  --screen-text-black: #000000;
+  --screen-text-muted: rgba(255, 255, 255, 0.65);
+  --screen-text-dim: rgba(255, 255, 255, 0.45);
+  
+  --screen-radius-xs: 8px;
+  --screen-radius-md: 18px;
+  --screen-radius-lg: 20px;
+  --screen-radius-pill: 50px;
+  
+  --screen-shadow-inset: rgba(255, 255, 255, 0.2) 0px 0px 20px 0px inset,
+                         rgba(255, 255, 255, 0.2) 1px 1px 1px 0px inset,
+                         rgba(255, 255, 255, 0.1) -1px -1px 1px 0px inset;
+                         
+  --screen-shadow-pill-inset: rgba(255, 255, 255, 0.20) 0px 0px 12px 0px inset,
+                              rgba(255, 255, 255, 0.25) 1px 1px 1px 0px inset,
+                              rgba(255, 255, 255, 0.10) -1px -1px 1px 0px inset;
+  
   /* Surfaces & Backgrounds (Untouched) */
   --color-bg: #0A0A0B;
   --color-surface: #111113;

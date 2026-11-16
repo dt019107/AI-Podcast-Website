@@ -530,4 +530,38 @@ const CHECKOUT_URL = "#";
     });
   });
 
+  /* ------------------------------------------------------------------------
+     12. Interactive Pricing Toggle (Monthly vs Annual 20% Discount)
+     ------------------------------------------------------------------------ */
+  function initPricingToggle() {
+    const toggleBtns = document.querySelectorAll('.js-pricing-toggle, .pricing__switch-btn');
+    const priceElements = document.querySelectorAll('.pricing__price');
+    const periodElements = document.querySelectorAll('.pricing__period');
+
+    if (!toggleBtns.length || !priceElements.length) return;
+
+    toggleBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const period = btn.getAttribute('data-period') || (btn.textContent.includes('Annual') ? 'annual' : 'monthly');
+        const isAnnual = period === 'annual';
+
+        toggleBtns.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+
+        priceElements.forEach((priceEl) => {
+          const targetPrice = isAnnual ? priceEl.getAttribute('data-annual') : priceEl.getAttribute('data-monthly');
+          if (targetPrice) {
+            priceEl.textContent = targetPrice;
+          }
+        });
+
+        periodElements.forEach((periodEl) => {
+          periodEl.textContent = isAnnual ? '/ month, billed annually' : '/ month';
+        });
+      });
+    });
+  }
+
+  initPricingToggle();
+
 })();
