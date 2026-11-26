@@ -545,8 +545,12 @@ const CHECKOUT_URL = "#";
         const period = btn.getAttribute('data-period') || (btn.textContent.includes('Annual') ? 'annual' : 'monthly');
         const isAnnual = period === 'annual';
 
-        toggleBtns.forEach((b) => b.classList.remove('is-active'));
+        toggleBtns.forEach((b) => {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-pressed', 'false');
+        });
         btn.classList.add('is-active');
+        btn.setAttribute('aria-pressed', 'true');
 
         priceElements.forEach((priceEl) => {
           const targetPrice = isAnnual ? priceEl.getAttribute('data-annual') : priceEl.getAttribute('data-monthly');
@@ -563,5 +567,21 @@ const CHECKOUT_URL = "#";
   }
 
   initPricingToggle();
+
+  /* ------------------------------------------------------------------------
+     13. Pointer-Reactive Card Spotlight Sheen (Desktop Pointer Only)
+     ------------------------------------------------------------------------ */
+  if (isPointerDevice && !isReducedMotion) {
+    const spotlightCards = document.querySelectorAll(
+      '.problem__card, .features__tile--large, .features__tile--small, .use-cases__card, .bonuses__card, .pricing__card, .testimonials__card'
+    );
+    spotlightCards.forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      }, { passive: true });
+    });
+  }
 
 })();
